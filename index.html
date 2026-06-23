@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f0f14">
+    <meta name="description" content="YacoPlayer - Reproductor de música con lista">
+    <title>YacoPlayer</title>
+
+    <!-- PWA Icons -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div id="app" class="app">
+        <!-- ========== HEADER ========== -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">♪</span>
+                <div>
+                    <h1>YacoPlayer</h1>
+                    <p>Reproductor MP3</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-install" class="btn-install hidden" title="Instalar app">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button id="btn-check-update" class="btn-update hidden" title="Buscar actualizaciones">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- ========== MAIN ========== -->
+        <main>
+            <!-- BANNER DE ACTUALIZACIÓN -->
+            <div id="update-banner" class="update-banner hidden">
+                <div class="update-content">
+                    <div class="update-icon"><i class="fas fa-cloud-download-alt"></i></div>
+                    <div class="update-text">
+                        <strong id="update-version">Nueva versión disponible</strong>
+                        <small id="update-notes">Mejoras y correcciones</small>
+                    </div>
+                    <div class="update-actions">
+                        <button id="update-now" class="btn-update-now">Actualizar ahora</button>
+                        <button id="update-later" class="btn-update-later">Después</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== LISTA 1: MP3 MANUALES ===== -->
+            <section class="playlist-section">
+                <div class="playlist-header">
+                    <h3><i class="fas fa-music"></i> Lista de reproducción</h3>
+                    <span id="manual-track-count" class="badge">0 MP3</span>
+                </div>
+
+                <label class="btn-add-mp3" for="file-input">
+                    <i class="fas fa-plus-circle"></i> Añadir música MP3
+                </label>
+                <input type="file" id="file-input" accept=".mp3,audio/mpeg" multiple hidden>
+
+                <ul id="manual-playlist" class="playlist" role="list">
+                    <li class="empty"><i class="fas fa-inbox"></i> No hay MP3 añadidos</li>
+                </ul>
+            </section>
+
+            <!-- ===== LISTA 3: OCULTA ===== -->
+            <section id="hidden-section" class="hidden-section" style="display:none;">
+                <div class="section-header">
+                    <h3><i class="fas fa-lock"></i> Lista restringida</h3>
+                    <span class="badge badge-locked">🔒 Privada</span>
+                </div>
+                <div class="hidden-content">
+                    <ul id="hidden-file-list" class="file-list">
+                        <li class="empty"><i class="fas fa-lock"></i> Contenido protegido</li>
+                    </ul>
+                    <span id="hidden-file-count" class="file-count">0 archivos</span>
+                </div>
+            </section>
+
+            <!-- ===== REPRODUCTOR ===== -->
+            <section class="player-section">
+                <div class="player-info">
+                    <div class="track-info">
+                        <h2 id="track-title">Sin pista seleccionada</h2>
+                        <p id="track-artist">Añade archivos MP3 para comenzar</p>
+                    </div>
+                </div>
+
+                <div class="progress-area">
+                    <span id="time-current" class="time">0:00</span>
+                    <input type="range" id="progress-bar" class="progress-bar" min="0" max="100" value="0" disabled>
+                    <span id="time-duration" class="time">0:00</span>
+                </div>
+
+                <div class="controls" role="group" aria-label="Controles de reproducción">
+                    <button type="button" id="btn-loop" class="btn-control btn-loop" title="Reproducción cíclica" aria-pressed="false">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button type="button" id="btn-stop" class="btn-control" title="Detener">
+                        <i class="fas fa-stop"></i>
+                    </button>
+                    <button type="button" id="btn-play" class="btn-control btn-play" title="Reproducir">
+                        <i class="fas fa-play" id="icon-play"></i>
+                        <i class="fas fa-pause hidden" id="icon-pause"></i>
+                    </button>
+                    <button type="button" id="btn-next" class="btn-control" title="Siguiente">
+                        <i class="fas fa-forward"></i>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- ========== FOOTER ========== -->
+        <footer class="footer">
+            <p>YacoPlayer · Tu música offline</p>
+            <p class="version">v<span id="app-version">1.0.0</span></p>
+        </footer>
+    </div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <audio id="audio" preload="metadata"></audio>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="app.js"></script>
+</body>
+</html>
